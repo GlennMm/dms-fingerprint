@@ -1,0 +1,3 @@
+singleton FingerprintService 1.0 FingerprintService.qml
+FingerprintPanel 1.0 FingerprintPanel.qml
+FingerRow 1.0 FingerRow.qml

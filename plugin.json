@@ -1,0 +1,16 @@
+{
+    "id": "fingerprint",
+    "name": "Fingerprint",
+    "description": "Enroll, test and delete fingerprints via fprintd, from the bar or Control Center",
+    "version": "1.0.0",
+    "license": "MIT",
+    "author": "GlennMm",
+    "icon": "fingerprint",
+    "type": "widget",
+    "capabilities": ["dankbar-widget", "control-center"],
+    "component": "./FingerprintWidget.qml",
+    "startupCheck": "./StartupCheck.qml",
+    "requires_dms": ">=1.6.0",
+    "dependencies": ["fprintd"],
+    "permissions": ["settings_read", "process"]
+}
