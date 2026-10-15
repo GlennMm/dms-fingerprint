@@ -15,7 +15,7 @@ StyledRect {
     readonly property bool active: svc.busy && svc.activeFinger === finger
     property bool confirmDelete: false
 
-    height: 40
+    height: Theme.iconSize + Theme.spacingL
     radius: Theme.cornerRadius
     color: {
         if (active)
@@ -72,7 +72,7 @@ StyledRect {
         DankActionButton {
             visible: !root.enrolled && !svc.busy
             iconName: "add"
-            buttonSize: 30
+            buttonSize: Theme.iconSize + Theme.spacingXS
             iconColor: Theme.primary
             tooltipText: I18n.trFor("fingerprint", "Enroll")
             tooltipSide: "top"
@@ -82,7 +82,7 @@ StyledRect {
         DankActionButton {
             visible: root.enrolled && !svc.busy
             iconName: "verified_user"
-            buttonSize: 30
+            buttonSize: Theme.iconSize + Theme.spacingXS
             iconColor: Theme.surfaceVariantText
             tooltipText: I18n.trFor("fingerprint", "Test this finger")
             tooltipSide: "top"
@@ -92,7 +92,7 @@ StyledRect {
         DankActionButton {
             visible: root.enrolled && !svc.busy
             iconName: root.confirmDelete ? "delete_forever" : "delete"
-            buttonSize: 30
+            buttonSize: Theme.iconSize + Theme.spacingXS
             iconColor: root.confirmDelete ? Theme.error : Theme.surfaceVariantText
             tooltipText: root.confirmDelete ? I18n.trFor("fingerprint", "Click again to delete") : I18n.trFor("fingerprint", "Delete")
             tooltipSide: "top"
@@ -111,7 +111,7 @@ StyledRect {
         DankActionButton {
             visible: root.active
             iconName: "close"
-            buttonSize: 30
+            buttonSize: Theme.iconSize + Theme.spacingXS
             iconColor: Theme.surfaceVariantText
             tooltipText: I18n.trFor("fingerprint", "Cancel")
             tooltipSide: "top"

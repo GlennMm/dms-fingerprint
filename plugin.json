@@ -2,7 +2,7 @@
     "id": "fingerprint",
     "name": "Fingerprint",
     "description": "Enroll, test and delete fingerprints via fprintd, from the bar or Control Center",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "author": "GlennMm",
     "icon": "fingerprint",

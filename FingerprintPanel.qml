@@ -67,19 +67,20 @@ Column {
                     color: svc.busy || svc.enrolled.length > 0 ? Theme.primary : Theme.surfaceVariantText
                     anchors.verticalCenter: parent.verticalCenter
 
+                    // Gated on duration: with animations off it would loop at 0ms.
                     SequentialAnimation on opacity {
-                        running: svc.busy
+                        running: svc.busy && Theme.longDuration > 0
                         loops: Animation.Infinite
                         onRunningChanged: if (!running)
                             statusIcon.opacity = 1
                         NumberAnimation {
                             to: 0.35
-                            duration: 700
+                            duration: Theme.longDuration
                             easing.type: Easing.InOutQuad
                         }
                         NumberAnimation {
                             to: 1
-                            duration: 700
+                            duration: Theme.longDuration
                             easing.type: Easing.InOutQuad
                         }
                     }
@@ -87,7 +88,7 @@ Column {
 
                 Column {
                     width: parent.width - statusIcon.width - actionButton.width - Theme.spacingM * 2
-                    spacing: 2
+                    spacing: Theme.spacingXXS
                     anchors.verticalCenter: parent.verticalCenter
 
                     StyledText {
@@ -112,7 +113,7 @@ Column {
                 DankButton {
                     id: actionButton
                     anchors.verticalCenter: parent.verticalCenter
-                    buttonHeight: 36
+                    buttonHeight: Theme.iconSize + Theme.spacingM
                     iconName: svc.busy ? "close" : "verified_user"
                     text: svc.busy ? I18n.trFor("fingerprint", "Cancel") : I18n.trFor("fingerprint", "Test")
                     enabled: svc.busy || (svc.available && svc.enrolled.length > 0)
@@ -123,14 +124,14 @@ Column {
 
             Item {
                 width: parent.width
-                height: 18
+                height: stageLabel.implicitHeight
                 visible: svc.mode === "enrolling"
 
                 Rectangle {
                     id: track
                     width: parent.width - stageLabel.width - Theme.spacingS
-                    height: 6
-                    radius: 3
+                    height: Theme.spacingXS + Theme.spacingXXS
+                    radius: height / 2
                     anchors.verticalCenter: parent.verticalCenter
                     color: Theme.withAlpha(Theme.primary, 0.2)
 
@@ -142,8 +143,8 @@ Column {
 
                         Behavior on width {
                             NumberAnimation {
-                                duration: 200
-                                easing.type: Easing.OutCubic
+                                duration: Theme.shortDuration
+                                easing.type: Theme.standardEasing
                             }
                         }
                     }
