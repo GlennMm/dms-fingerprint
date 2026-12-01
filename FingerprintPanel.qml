@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Status card plus a per-hand finger grid. Used by the bar popout and the
 // Control Center detail view.
@@ -60,7 +61,7 @@ Column {
                 width: parent.width
                 spacing: Theme.spacingM
 
-                DankIcon {
+                DIcon {
                     id: statusIcon
                     name: svc.available ? "fingerprint" : "fingerprint_off"
                     size: Theme.iconSizeLarge
@@ -110,7 +111,7 @@ Column {
                     }
                 }
 
-                DankButton {
+                DButton {
                     id: actionButton
                     anchors.verticalCenter: parent.verticalCenter
                     buttonHeight: Theme.iconSize + Theme.spacingM

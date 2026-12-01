@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // One finger: click to enroll; enrolled fingers get test and delete buttons.
 // Delete needs a second click within a few seconds to confirm.
@@ -41,7 +42,7 @@ StyledRect {
         onClicked: svc.enroll(root.finger)
     }
 
-    DankIcon {
+    DIcon {
         id: fingerIcon
         anchors.left: parent.left
         anchors.leftMargin: Theme.spacingS
@@ -69,7 +70,7 @@ StyledRect {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 0
 
-        DankActionButton {
+        DActionButton {
             visible: !root.enrolled && !svc.busy
             iconName: "add"
             buttonSize: Theme.iconSize + Theme.spacingXS
@@ -79,7 +80,7 @@ StyledRect {
             onClicked: svc.enroll(root.finger)
         }
 
-        DankActionButton {
+        DActionButton {
             visible: root.enrolled && !svc.busy
             iconName: "verified_user"
             buttonSize: Theme.iconSize + Theme.spacingXS
@@ -89,7 +90,7 @@ StyledRect {
             onClicked: svc.verify(root.finger)
         }
 
-        DankActionButton {
+        DActionButton {
             visible: root.enrolled && !svc.busy
             iconName: root.confirmDelete ? "delete_forever" : "delete"
             buttonSize: Theme.iconSize + Theme.spacingXS
@@ -108,7 +109,7 @@ StyledRect {
             }
         }
 
-        DankActionButton {
+        DActionButton {
             visible: root.active
             iconName: "close"
             buttonSize: Theme.iconSize + Theme.spacingXS
