@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -74,7 +75,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.svc.available ? "fingerprint" : "fingerprint_off"
                 size: root.iconSize
                 color: root.iconColor
@@ -95,7 +96,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.svc.available ? "fingerprint" : "fingerprint_off"
                 size: root.iconSize
                 color: root.iconColor
